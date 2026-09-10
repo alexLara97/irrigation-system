@@ -8,6 +8,6 @@ public:
 private:
     int sensor_pin_;
     float sensor_value_;
-}
+};
 
 #endif
