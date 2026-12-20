@@ -5,6 +5,7 @@
 #include "config.hpp"
 
 const int MOJADO = 1600;
+const int SECO = 2000;
 
 const uint8_t  pin_water_pump = 16;
 const uint8_t pin_molsture_sensor = 34;
