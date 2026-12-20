@@ -9,6 +9,7 @@ WifiManager::WifiManager(const IPAddress& local_ip, const IPAddress& gateway, co
         secundaryDNS_(secundaryDNS)
 {
 }
+
 bool WifiManager::connect(const char *ssid, const char *password) {
     if (!WiFi.config(local_IP_, gateway_, subnet_, primaryDNS_, secundaryDNS_)) {
         return false;
@@ -16,6 +17,9 @@ bool WifiManager::connect(const char *ssid, const char *password) {
     WiFi.begin(ssid, password);
     while (WiFi.status() != WL_CONNECTED) {
         delay(500);
+        Serial.print(".");
     }
+    Serial.print("IP: ");
+    Serial.println(WiFi.localIP());
     return true;
 }
